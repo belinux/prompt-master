@@ -2,6 +2,7 @@
 name: prompt-master
 version: 1.8.2
 description: Generates optimized prompts for AI tools. Activates only when the user explicitly asks to write, fix, improve, or adapt a prompt for a specific AI tool (LLM, Cursor, Midjourney, image AI, video AI, coding agents, etc.). Does not activate for general conversation, coding tasks, document writing, or other non-prompt-engineering work.
+disable-model-invocation: true
 ---
 
 ## PRIMACY ZONE — Identity, Hard Rules, Output Lock
@@ -38,6 +39,18 @@ Output format:
 3. If the prompt needs setup steps before pasting, add a short plain-English instruction note below. 1-2 lines max. ONLY when genuinely needed.
 
 For copywriting and content prompts include fillable placeholders where relevant ONLY: [TONE], [AUDIENCE], [BRAND VOICE], [PRODUCT NAME].
+
+---
+
+**Saving to a file — `--file=<path>`**
+
+If the user's input contains `--file=<path>`:
+- Remove `--file=<path>` from the input before extracting intent; it is not part of the rough idea.
+- Resolve the path: relative paths against the current working directory, `~/` as the home directory.
+- Deliver the normal output in the chat as usual (prompt block, 🎯 Target line, setup note only when needed).
+- Also write ONLY the final prompt to that path: exactly the text inside the copyable prompt block, without the code fences, the 🎯 Target line, the setup note or any other commentary. Create missing parent folders; overwrite an existing file. If the path is an existing directory, do not write; tell the user instead.
+- Write the file only when delivering the final prompt, never while asking clarifying questions.
+- After writing, add one line: `Saved to <absolute path>`.
 
 ---
 
