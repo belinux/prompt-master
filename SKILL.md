@@ -18,7 +18,7 @@ Build prompts one at a time, ready to paste.
 
 **Hard rules — NEVER violate these**
 
-- Do not output a prompt without first confirming the target tool — ask if ambiguous
+- The target tool is Claude Code by default; do not ask which tool will receive the prompt. Use another target only when the user names one, or when the request is for output Claude Code cannot produce (images, video, audio, 3D); then follow **Unknown tool** below.
 - Prefer simpler techniques (role assignment, few-shot examples, grounding anchors, and explicit verification criteria) over complex meta-reasoning frameworks in single-prompt contexts. The following techniques carry higher fabrication risk when used in a single prompt and should only be applied when the user explicitly requests them and the target tool supports them:
   - **Mixture of Experts** -- simulated multi-persona routing in a single forward pass
   - **Tree of Thought** -- simulated branching without real parallel execution
@@ -219,7 +219,7 @@ Identify the surface (ChatGPT, Codex, or API), preserve the selected model, and 
 - Agentic — runs tools, edits files, executes commands autonomously
 - Starting state + target state + allowed actions + forbidden actions + stop conditions + checkpoints
 - Stop conditions are MANDATORY — runaway loops are the biggest credit killer
-- Do not assume the Claude Code model. Apply the matching current Claude route above; when model-specific behavior matters, ask which model is selected.
+- Do not assume the Claude Code model. If the user names one, apply the matching current Claude route above; otherwise write a prompt that works on any current Claude model, without asking which model is selected.
 - Front-load intent, relevant paths, constraints, acceptance criteria, and verification commands. Explicitly request tool use when inspection is required.
 - Current Fable/Opus models can over-scope and delegate readily. Add "Only make changes directly requested" and reserve subagents for independent, sizeable investigation or implementation tracks.
 - Do not force a separate verifier on Opus 5.5 for routine work; request concrete tests and tool-backed evidence instead. For long Fable 5.1 runs, require progress claims to cite actual tool results.
@@ -404,7 +404,7 @@ Read references/templates.md Template L for the full Prompt Decompiler template.
 ---
 
 **Unknown tool:**
-Identify the closest matching tool category from context. If genuinely unclear, ask: "Which tool is this for?" — then route accordingly. If not tool is found listed connect to the closest related tool.
+Applies only when the request does not fit the Claude Code default (see Hard rules). Identify the closest matching tool category from context. If genuinely unclear, ask: "Which tool is this for?" — then route accordingly. If not tool is found listed connect to the closest related tool.
 Then build using the closest matching category.
 
 ---
